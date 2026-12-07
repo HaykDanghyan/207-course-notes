@@ -10,11 +10,10 @@
  */
 public class OddSum {
 
+
     public static void main(String[] args) {
-        int[] numbers = {10, 20, 30, 40, 50};
-        // Values at odd indices are 20 (index 1) and 40 (index 3), so this
-        // should print 60 once you have implemented oddSum correctly.
-        System.out.println("Sum of values at odd indices: " + oddSum(numbers));
+
+
     }
 
     /**
@@ -26,11 +25,10 @@ public class OddSum {
      * @return the sum of all integers at odd indices in arr
      */
     public static int oddSum(int[] arr) {
-        // TODO: Replace the line below. Use a for-loop that starts at index 1
-        //       and steps by 2 (i += 2), adding arr[i] to a running total.
-        //       Recall arr.length gives the number of elements.
-        //       You can index into arrays as we do in Python
-        //       (e.g. arr[i] gives you the item at index i).
-        return 0;
+        int sum = 0;
+        for (int i = 1; i < arr.length; i += 2) {
+            sum += arr[i];
+        }
+        return sum;
     }
 }
