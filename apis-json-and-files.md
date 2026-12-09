@@ -302,10 +302,9 @@ doesn't take down the rest of the program.
 
 ## Exercise
 
-Practice reading data from a file and turning it into objects with this exercise
-under the [exercises](exercises/README.md) folder (open the `.java` file, complete
-the `// TODO`s, and run the test — it starts red and turns green when you're
-done).
+Practise reading data from a file and turning it into objects with this exercise
+under [exercises](exercises/README.md). Run the tests to check the resulting
+triangle and its paths.
 
 - **Exercise 11 — Number triangle** (reading a file into objects). A *number
   triangle* is stored as a text file, one row of numbers per line. In
