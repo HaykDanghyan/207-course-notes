@@ -167,9 +167,9 @@ Make sure you read and understand the example in [ButtonClickExample.java](code/
 
 ### 4.3.1 Exercise: click `Cancel` to clear the text fields
 
-For practice, add an action listener to the `Cancel` button that clears the
-text fields by calling method `setText`. You'll need to start by refactoring the
-cancel button code:
+In the starter, add an action listener to the `Cancel` button that clears the
+text fields by calling `setText`. Give the cancel button a local variable so
+you can attach the listener.
 
 Old:
 ```java
@@ -200,9 +200,8 @@ Try these self-contained, runnable exercises under the
   [CounterPanelTest.java](exercises/ex10-swing/src/test/java/CounterPanelTest.java).
 - **Match the layout** (§4.1–4.2, no automated test). Open
   [RegistrationForm.java](exercises/ex10-swing/src/main/java/RegistrationForm.java)
-  and press ▶ on `main`. Everything is currently crammed into a single row.
-  Rearrange the components (using nested panels and layout managers) so the window
-  matches this target:
+  and press ▶ on `main`. The starter puts all the components in a single row.
+  The completed layout uses nested panels to match the target below.
 
   ![Target layout: two stacked labelled fields with Submit and Cancel buttons centred below](images/swing-layout-target.png)
 

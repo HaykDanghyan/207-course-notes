@@ -1,4 +1,7 @@
+import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -9,16 +12,8 @@ import javax.swing.SwingUtilities;
 /**
  * Exercise (Chapter 4: GUIs with Swing) — matching a layout.
  *
- * Press ▶ on {@code main} to open the window. Right now every component is
- * crammed into a single row. Rearrange the components in {@link #buildForm()} —
- * using nested panels and layout managers (see 4.2) — so the window matches the
- * target screenshot in the notes: the two labelled text fields stacked
- * vertically, with the "Submit" and "Cancel" buttons centred in a row beneath
- * them.
- *
- * There is no automated test for this exercise: you check it by running it and
- * comparing with the picture. See "4.5 Testing UI code" for why UI layout is
- * usually verified by eye rather than by a test.
+ * The two labelled fields stack vertically and the buttons sit in a centred row
+ * beneath them.
  *
  * Relevant reading: 4.1 Creating and showing a window, 4.2 Java Swing visual
  * components.
@@ -26,19 +21,37 @@ import javax.swing.SwingUtilities;
 public class RegistrationForm {
 
   /**
-   * Builds the form panel. Change the layout here — the components you need are
-   * all present, but they are arranged in a single row rather than stacked.
+   * Builds the form panel with aligned label and input columns.
    *
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
+    JTextField firstName = new JTextField(12);
+    JTextField lastName = new JTextField(12);
+    JLabel firstNameLabel = new JLabel("First name:");
+    JLabel lastNameLabel = new JLabel("Last name:");
+    firstNameLabel.setLabelFor(firstName);
+    lastNameLabel.setLabelFor(lastName);
+
+    JPanel labels = new JPanel(new GridLayout(2, 1, 0, 6));
+    labels.add(firstNameLabel);
+    labels.add(lastNameLabel);
+    JPanel fields = new JPanel(new GridLayout(2, 1, 0, 6));
+    fields.add(firstName);
+    fields.add(lastName);
+
+    JPanel names = new JPanel(new BorderLayout(8, 0));
+    names.add(labels, BorderLayout.LINE_START);
+    names.add(fields, BorderLayout.CENTER);
+
+    JPanel buttons = new JPanel(new FlowLayout());
+    buttons.add(new JButton("Submit"));
+    buttons.add(new JButton("Cancel"));
+
+    JPanel panel = new JPanel(new BorderLayout(0, 4));
+    panel.setBorder(BorderFactory.createEmptyBorder(14, 20, 10, 20));
+    panel.add(names, BorderLayout.CENTER);
+    panel.add(buttons, BorderLayout.PAGE_END);
     return panel;
   }
 

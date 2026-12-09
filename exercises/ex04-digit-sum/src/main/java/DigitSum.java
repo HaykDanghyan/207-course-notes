@@ -9,7 +9,6 @@
 public class DigitSum {
 
     public static void main(String[] args) {
-        // Should print 15 (1 + 2 + 3 + 4 + 5) once digitSum is implemented.
         System.out.println("digitSum(12345) = " + digitSum(12345));
     }
 
@@ -23,7 +22,7 @@ public class DigitSum {
     public static int digitSum(int n) {
         int sum = 0;
         while (n != 0) {
-            sum += (n % 10);
+            sum += Math.abs(n % 10);
             n /= 10;
         }
         return sum;

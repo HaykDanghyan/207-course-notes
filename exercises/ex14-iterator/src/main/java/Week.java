@@ -1,14 +1,12 @@
-import java.util.Collections;
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 /**
  * Exercise (Chapter 7: Collections) — making a class {@code Iterable}.
  *
  * A class that implements {@code Iterable<E>} can be used in an enhanced
- * for-loop ("for-each"). {@code Week} already declares
- * {@code implements Iterable<String>}, but its {@link #iterator()} method is not
- * finished. Complete it so it yields the seven days in order (Sunday first).
- * Edit only this file.
+ * for-loop ("for-each"). {@link #iterator()} yields the seven days in order,
+ * starting with Sunday.
  *
  * How iteration works: {@code for (String day : week)} calls {@code week.iterator()}
  * once to get an {@code Iterator<String>}, then repeatedly calls {@code hasNext()}
@@ -36,6 +34,7 @@ public class Week implements Iterable<String> {
   public Iterator<String> iterator() {
     return new Iterator<String>() {
       private int index;
+
       @Override
       public boolean hasNext() {
         return index < days.length;
@@ -43,6 +42,9 @@ public class Week implements Iterable<String> {
 
       @Override
       public String next() {
+        if (!hasNext()) {
+          throw new NoSuchElementException();
+        }
         return days[index++];
       }
     };

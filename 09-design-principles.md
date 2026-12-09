@@ -199,20 +199,41 @@ For example, which principles align with how Java requires the parent's construc
 
 Each time you encounter new code or a UML class diagram, you should begin to assess its design through this new perspective based on the SOLID principles.
 
+<details>
+<summary>Show worked examples</summary>
+
+- **SRP** — Private fields let a class enforce its own invariants and give
+  callers a stable API, which helps keep responsibility for that state in one place.
+- **OCP** — A method that accepts a strategy interface can support a new
+  implementation without editing the method.
+- **LSP** — Calling the parent constructor establishes the parent's initial
+  invariants. Subclasses must also preserve the parent's behavioural contract
+  when they override methods.
+- **ISP** — A reference typed as `Iterable<String>` gives a caller the
+  ability to iterate without requiring the operations of a full collection.
+- **DIP** — A high-level manager accepts a worker interface. The manager and
+  each concrete worker depend on the same work contract.
+
+Generics help preserve those contracts without tying an algorithm to a concrete
+class. For example, an algorithm that reads `Iterable<T>` can work with any
+implementation that supplies elements of the expected type.
+
+</details>
+
 ## 9.4. Exercises: applying the principles
 
 ### Applying the DIP in code
 
 Practice the Dependency Inversion Principle with this exercise under the
-[exercises](exercises/README.md) folder (open the `.java` file, complete the
-`// TODO`s, and run the test — it starts red and turns green when you're done).
+[exercises](exercises/README.md) folder. Use the tests to verify that
+`Manager` delegates to the worker it receives.
 
 - **Exercise 15 — Dependency Inversion** (§9.2.5). This is the managers-and-workers
   example from above, in code. In
   [Manager.java](exercises/ex15-dependency-inversion/src/main/java/Manager.java),
-  the high-level `Manager` depends directly on the concrete `Worker` class, so it
-  ignores any `SuperWorker` you hand it. Make `Manager` depend on the `IWorker`
-  abstraction instead, then run
+  the starter used a concrete `Worker` and ignored the supplied `SuperWorker`.
+  The implementation depends on `IWorker` and stores the supplied instance.
+  Run
   [ManagerTest.java](exercises/ex15-dependency-inversion/src/test/java/ManagerTest.java).
 
   Note what the fix does *not* require: no second field, no second setter, and no

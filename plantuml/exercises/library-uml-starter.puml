@@ -1,4 +1,3 @@
-
 @startuml
 skinparam classAttributeIconSize 0
 hide empty members
@@ -32,7 +31,7 @@ class ReferenceItem {
 class Member {
   - memberNumber : String
   - lateFeeBalance : double
-  + placeHold(item : Item) : Hold
+  + placeHold(library : Library, item : Item) : Hold
 }
 
 class Librarian {
@@ -60,6 +59,7 @@ class Library {
   - members : List<Member>
   - holds : List<Hold>
   - loans : List<Loan>
+  + logIn(memberNumber : String) : Member
   + addItem(item : Item) : void
   + findItem(number : String) : Item
   + borrowItem(member : Member, item : Borrowable) : Loan
@@ -90,5 +90,6 @@ Item "1" -- "0..*" Loan
 
 Librarian ..> Library : manages
 Librarian ..> Member : waives fees
+Member ..> Library : requests holds
 
 @enduml

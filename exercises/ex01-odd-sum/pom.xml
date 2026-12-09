@@ -12,8 +12,8 @@
 
     <!--
       A single self-contained exercise. JUnit 5 is inherited (version is
-      managed by the root pom). Note there is deliberately NO checkstyle
-      plugin here: starter code with TODOs should not trip the linter.
+      managed by the root pom). CheckStyle is configured in the cleanup
+      exercise.
     -->
     <artifactId>ex01-odd-sum</artifactId>
     <packaging>jar</packaging>

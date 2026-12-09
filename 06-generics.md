@@ -150,9 +150,8 @@ if you are interested. A tutorial is also available
 
 ## 6.3. Exercise
 
-Write your own generic code in this exercise under the
-[exercises](exercises/README.md) folder (open the `.java` file, complete the
-`// TODO`s, and run the test — it starts red and turns green when you're done).
+Practise writing generic code with this exercise under
+[exercises](exercises/README.md). Run the tests to verify the box's behaviour.
 
 - **Exercise 13 — Generic Box** (custom generic class + bounded type parameter).
   Complete [Box.java](exercises/ex13-generics/src/main/java/Box.java): the
