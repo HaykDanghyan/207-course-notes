@@ -287,12 +287,9 @@ Consider this specification:
    [§3.8 UML Class Diagrams](03-relationships-between-classes.md#38-uml-class-diagrams)
    for the notation.
 
-You can draw your answer in text with **PlantUML**: a starter file is provided
-at
-[plantuml/exercises/library-uml-starter.puml](plantuml/exercises/library-uml-starter.puml)
-(one box is filled in for you, with a syntax cheat-sheet in the comments). Open
-it in IntelliJ with the **PlantUML Integration** (plantuml4idea) plugin
-installed and a live preview renders beside the file as you type.
+The [library class diagram](plantuml/exercises/library-uml-starter.puml) is
+available as **PlantUML**. Open it in IntelliJ with the **PlantUML Integration**
+(plantuml4idea) plugin installed to preview it.
 
 ### Question 2: Scenario walk-through
 
@@ -360,3 +357,68 @@ Review your draft with these questions:
 * Have you avoided committing prematurely to UI widgets, classes, methods, or database details?
 
 As a scope check, compare the story above with "As a student, I want to manage all of my room bookings," which is likely an epic, and "Build the room-booking form," which is an implementation task. The exercise story sits between them: it expresses one useful, implementable user goal.
+
+<details>
+<summary>Show worked answers</summary>
+
+#### Question 1 — Library analysis
+
+| Noun or phrase | Design decision |
+| --- | --- |
+| <ins>library</ins>, <ins>catalogue</ins> | `Library` owns the item collection. The catalogue is that collection in this design. |
+| <ins>item</ins>, <ins>book</ins>, <ins>DVD</ins>, <ins>reference-only item</ins> | `Item` provides the common fields. `Book` and `DVD` implement `Borrowable`. `ReferenceItem` has the shared item fields and can be found in the catalogue. |
+| <ins>member</ins>, <ins>librarian</ins> | `Member` and `Librarian` have separate responsibilities and identifiers. The specification gives them no shared behaviour that needs a superclass. |
+| <ins>hold</ins>, <ins>loan</ins> | `Hold` records a member's claim on an item. `Loan` records a borrowing transaction and when it ends. |
+| <ins>title</ins>, <ins>catalogue number</ins>, <ins>member number</ins>, <ins>late fee</ins> | These are fields on `Item` or `Member` in this model. |
+| <ins>three weeks</ins>, <ins>one week</ins> | These are loan-period values of 21 and 7 days. |
+
+| Verb phrase | Responsibility |
+| --- | --- |
+| **Log in with a member number** | `Library.logIn` identifies the `Member` by its member number. |
+| **Borrow an item** | `Library.borrowItem` creates a `Loan` and gets the loan period from the `Borrowable` item. |
+| **Place a hold on an item on loan** | `Member` requests the hold. `Library` checks its loans and records the `Hold`. |
+| **Add an item to the catalogue** | `Librarian` requests the addition. `Library` stores the item and enforces uniqueness of its catalogue number. |
+| **Waive a late fee** | `Librarian` authorizes the waiver and the member's fee balance is adjusted. |
+
+`Borrowable` expresses a capability, so the borrowing operation can accept books
+and DVDs while keeping reference-only items visible in the catalogue. A loan-period
+field on one borrowable class would also work if period were the only difference.
+The [class diagram](plantuml/exercises/library-uml-starter.puml) uses separate
+subclasses to represent the book's author and the DVD's director.
+
+#### Question 2 — Placing a hold
+
+1. `Library.logIn` looks up the member number and identifies the `Member`.
+2. `Library.findItem` resolves the catalogue number to the requested `Item`.
+3. `Member.placeHold` passes the member and item to `Library.placeHold`.
+4. `Library.isOnLoan` checks the item's related `Loan` records and asks each
+   relevant loan whether it is active. The library rejects the hold if none is active.
+5. `Library` creates and stores a `Hold` linked to the member and item, then
+   returns it to confirm the request.
+
+`Library` can answer whether an item is on loan from its existing loan records.
+`Item` could answer directly if it kept a reference to its active loan, which
+would make queries convenient but require that reference to be kept in sync
+when loans start or end. This model keeps the query in `Library` and lets each
+`Loan` determine its own active status.
+
+#### Question 3 — Reserve a study room
+
+- **Primary actor** — A student.
+- **Preconditions** — The student is signed in and has selected a room, date,
+  and time.
+- **Trigger** — The student submits the reservation request.
+- **Success outcome** — The student has a reservation for the selected slot and
+  receives confirmation.
+
+1. The student submits the selected room, date, and time.
+2. The system checks that the room is still available and records the
+   reservation as one operation so simultaneous requests cannot double-book it.
+3. The system confirms the reservation and shows the room, date, and time.
+
+- **2a. The slot is no longer available.** The system reports that the slot is
+  taken and lets the student choose another. No reservation is created.
+- **2b. The selected time has already started.** The system asks the student to
+  choose a future time. No reservation is created.
+
+</details>
