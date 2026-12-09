@@ -20,8 +20,7 @@ public class Validators {
    * @return true iff input is a valid email address
    */
   public static boolean isEmail(String input) {
-    // TODO: return input.matches("...") with an appropriate pattern.
-    return false;
+    return input.matches("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}");
   }
 
   /**
@@ -33,20 +32,17 @@ public class Validators {
    * @return true iff input matches the phone-number pattern
    */
   public static boolean isPhoneNumber(String input) {
-    // TODO
-    return false;
+    return input.matches("\\d{3}-\\d{3}-\\d{4}");
   }
 
   /**
-   * Returns whether {@code input} is a legal Java variable name: it starts with
-   * a letter, underscore, or dollar sign, followed by any number of letters,
-   * digits, underscores, or dollar signs.
+   * Checks the exercise's identifier pattern: an ASCII letter, underscore, or
+   * dollar sign, followed by zero or more of those characters or digits.
    *
    * @param input the string to test
-   * @return true iff input is a valid Java identifier
+   * @return true iff input matches the identifier pattern
    */
   public static boolean isJavaVariableName(String input) {
-    // TODO
-    return false;
+    return input.matches("[A-Za-z_$][A-Za-z0-9_$]*");
   }
 }
