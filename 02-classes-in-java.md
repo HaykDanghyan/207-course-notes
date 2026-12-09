@@ -317,8 +317,8 @@ making your code safer and easier to reason about.
 
 Practice the class features from this chapter with these small exercises under the
 [exercises](exercises/README.md) folder. Each is its own Maven module — open the
-`.java` file, complete the `// TODO`s, and run the matching test (the tests start
-red and turn green as you go). See [exercises/README.md](exercises/README.md) for
+`.java` file and run the matching test. See
+[exercises/README.md](exercises/README.md) for
 the one-time step of enabling the `exercises` profile in IntelliJ.
 
 - **Exercise 6 — Overloading** (overloaded constructors and methods, static

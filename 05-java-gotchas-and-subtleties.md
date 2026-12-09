@@ -212,10 +212,8 @@ used carelessly. The following chapter discussing Generics in Java should make t
 
 ## 5.4. Exercise
 
-Spot and fix the gotchas from this chapter in this exercise under the
-[exercises](exercises/README.md) folder (open the `.java` file, fix the
-`// TODO`s, and run the test — it starts red and turns green once the bugs are
-fixed).
+Use the exercise under [exercises](exercises/README.md) to practise fixing the
+three gotchas from this chapter. Run the tests to check the resulting behaviour.
 
 - **Exercise 12 — Gotchas** (shadowing, array copy, autoboxing). The three
   methods in [Gotchas.java](exercises/ex12-gotchas/src/main/java/Gotchas.java)
