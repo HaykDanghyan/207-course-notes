@@ -191,9 +191,8 @@ Something to look forward to!
 
 ## 7.3. Exercise
 
-Practice implementing an iterator with this exercise under the
-[exercises](exercises/README.md) folder (open the `.java` file, complete the
-`// TODO`, and run the test — it starts red and turns green when you're done).
+Practise implementing an iterator with this exercise under
+[exercises](exercises/README.md). Run the tests to verify the iteration contract.
 
 - **Exercise 14 — Iterable Week** (`Iterable` / `Iterator`). The `Week` class in
   [Week.java](exercises/ex14-iterator/src/main/java/Week.java) already declares
