@@ -65,6 +65,21 @@ To connect this back to our analogy: If someone has already proven a theorem thr
 
 > Exercise: As you read about each design pattern, think about how you could "derive" each pattern using one or more of our principles.
 
+<details>
+<summary>Show worked examples</summary>
+
+| Pattern | How it follows from the principles |
+| --- | --- |
+| Simple Factory | SRP puts the decision about which concrete object to instantiate in one place. |
+| Abstract Factory | DIP lets clients depend on a factory contract. OCP lets a new factory supply another family of compatible objects. |
+| Builder | SRP separates the steps of assembling an object from the object's behaviour. |
+| Strategy | DIP lets a context depend on an algorithm interface. OCP lets it accept new algorithms through that interface. |
+| Observer | DIP lets a publisher notify subscribers through a common interface. OCP lets new subscribers join without changes to the publisher. |
+| Façade | SRP moves subsystem coordination out of each caller. ISP motivates giving callers a focused interface for the operations they need. |
+| Adapter | DIP lets clients use the interface they already expect. SRP gives the translation to a separate class. |
+
+</details>
+
 ### 12.1.3. A Brief History
 
 <img src="https://m.media-amazon.com/images/I/51nL96Abi1L._SY522_.jpg" height=200px align="right" alt="cover of the design patterns book"/>
@@ -505,8 +520,8 @@ If you have `code` marked as your sources root in IntelliJ, you can try running 
 ## 12.7. Exercise
 
 Implement a design pattern yourself in this exercise under the
-[exercises](exercises/README.md) folder (open the `.java` files, complete the
-`// TODO`s, and run the test — it starts red and turns green when you're done).
+[exercises](exercises/README.md) folder. Run the tests to verify that
+`Navigator` delegates to the current strategy.
 
 - **Exercise 16 — Strategy** (§12.3.1). This mirrors the chapter's `Map` /
   `DirectionGenerator` example. Complete the *Context* in
